@@ -43,7 +43,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Valeria Greco</span>
         <span className="text-neutral-700">·</span>
         <Link href="/colophon" className="hover:text-white transition-colors duration-200">
-          Built with Claude Code — how it&apos;s built
+          Built with Claude Code, how it&apos;s built
         </Link>
       </div>
     </footer>

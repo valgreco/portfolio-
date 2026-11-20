@@ -12,14 +12,14 @@ const BETS: Bet[] = [
   {
     title: "Dev-enablement agent",
     blurb:
-      "An agent that reads our entire codebase through Devin and answers teammates' “how does this actually work?” in plain language — so engineers stop being the documentation.",
+      "An agent that reads our entire codebase through Devin and answers teammates' “how does this actually work?” in plain language, so engineers stop being the documentation.",
     stack: ["Claude", "RAG over the repo", "Devin"],
     status: "Scoping",
   },
   {
     title: "Meeting → Jira agent",
     blurb:
-      "An agent that listens to my meetings and turns the “we need to do X” moments into Jira tickets automatically — so action items stop dying in notes.",
+      "An agent that listens to my meetings and turns the “we need to do X” moments into Jira tickets automatically, so action items stop dying in notes.",
     stack: ["Claude", "transcription", "Jira API"],
     status: "Scoping",
   },
@@ -53,7 +53,7 @@ export default function BuildingNow() {
         On the bench.
       </h2>
       <p className="max-w-2xl text-sm text-neutral-300 leading-7 mb-12">
-        Live bets I&apos;m building right now, with honest status. This is the part that dates fast &mdash;
+        Live bets I&apos;m building right now, with honest status. This is the part that dates fast, 
         which is the point: I&apos;m always shipping with AI, not just talking about it.
       </p>
 

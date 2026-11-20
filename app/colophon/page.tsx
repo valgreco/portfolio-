@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "How it's built — Valeria Greco",
+  title: "How it's built, Valeria Greco",
   description:
-    "The architecture behind leragreco.com: a RAG agent with evals and observability, a PM-reasoning tool, and an interactive roadmap — built by a PM with Claude Code.",
+    "The architecture behind leragreco.com: a RAG agent with evals and observability, a PM-reasoning tool, and an interactive roadmap, built by a PM with Claude Code.",
 };
 
 function Sys({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
@@ -24,7 +24,7 @@ function Sys({ title, href, children }: { title: string; href?: string; children
   );
 }
 
-// Small architecture diagram — crisp in dark mode, no images.
+// Small architecture diagram, crisp in dark mode, no images.
 function Diagram() {
   const box = (x: number, y: number, w: number, label: string, accent = false) => (
     <g>
@@ -68,7 +68,7 @@ export default function ColophonPage() {
           How this is built.
         </h1>
         <p className="max-w-2xl text-sm md:text-base text-neutral-300 leading-7 mt-6 mb-12">
-          I&apos;m a product manager, not an engineer by title &mdash; I built this site myself with Claude Code.
+          I&apos;m a product manager, not an engineer by title. I built this site myself with Claude Code.
           The pages are the easy part. What I care about is the systems behind them: a real AI agent with
           evals and observability, a tool that runs my product reasoning, and an interactive roadmap. Here&apos;s
           the shape of it.
@@ -89,7 +89,7 @@ export default function ColophonPage() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <Sys title="ValerIA — a RAG agent" href="/valeria">
+          <Sys title="ValerIA, a RAG agent" href="/valeria">
             A retrieval-augmented agent grounded in my real Substack writing, not a hand-typed FAQ. It scores my
             posts for relevance per question, grounds the answer in the matches with citations, and streams the
             machinery live (reading &rarr; scanning &rarr; found in &rarr; writing). Guardrails keep her from
@@ -97,11 +97,11 @@ export default function ColophonPage() {
           </Sys>
           <Sys title="Evals + observability" href="/valeria/ops">
             30 eval cases written before tuning act as a regression suite. In production, every question is logged
-            with whether my writing grounded it &mdash; ungrounded ones are content gaps that become new essays
+            with whether my writing grounded it, ungrounded ones are content gaps that become new essays
             and new evals. Deploy &rarr; measure &rarr; diagnose &rarr; improve, as a loop you can watch.
           </Sys>
           <Sys title="My PM lens" href="/tools/pm-lens">
-            Paste a fuzzy ask; it returns a scoped decision &mdash; real problem, who it affects, tight scope, a
+            Paste a fuzzy ask; it returns a scoped decision: the real problem, who it affects, tight scope, a
             metric, a call. A Claude route with a system prompt encoding how I actually do product.
           </Sys>
           <Sys title="Roadmap tool" href="/tools/roadmap">

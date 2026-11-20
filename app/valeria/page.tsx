@@ -125,7 +125,7 @@ export default function ValerIAPage() {
   const questionRef = useRef<HTMLDivElement>(null);
 
   // On a new question, bring it just under the nav and let the answer stream in
-  // below it — instead of chasing the bottom of the page on every token.
+  // below it, instead of chasing the bottom of the page on every token.
   useEffect(() => {
     const last = messages[messages.length - 1];
     if (last?.role === "user") {
@@ -296,7 +296,7 @@ export default function ValerIAPage() {
                         <SourceChips sources={sources} />
                       </div>
                     ) : (
-                      <TraceLine done>no essay match — answering from her background</TraceLine>
+                      <TraceLine done>no essay match, answering from her background</TraceLine>
                     ))}
                   {mach.writing && (
                     <TraceLine done={streaming.length > 0}>writing</TraceLine>
@@ -370,8 +370,8 @@ export default function ValerIAPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
             {[
               { k: "Claude Haiku", v: "The model behind her answers." },
-              { k: "Live retrieval", v: "She scans Valeria's Substack essays in real time, shows which one she's drawing from, and answers in her real words — streamed as she writes." },
-              { k: "Guardrails", v: "A curated source of truth, so she never invents facts, reveals salary, or guesses — she points to LinkedIn when unsure." },
+              { k: "Live retrieval", v: "She scans Valeria's Substack essays in real time, shows which one she's drawing from, and answers in her real words, streamed as she writes." },
+              { k: "Guardrails", v: "A curated source of truth, so she never invents facts, reveals salary, or guesses, she points to LinkedIn when unsure." },
             ].map((c) => (
               <div key={c.k}>
                 <p className="text-sm text-white mb-1">{c.k}</p>

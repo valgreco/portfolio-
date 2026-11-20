@@ -21,7 +21,7 @@ const otherCards = [
   },
   {
     title: "Roadmap tool",
-    description: "The interactive timeline roadmap I built and run at STAMP — owners, sprints, themes, two-way Jira sync. Recreated here with placeholder data.",
+    description: "The interactive timeline roadmap I built and run at STAMP, owners, sprints, themes, two-way Jira sync. Recreated here with placeholder data.",
     href: "/tools/roadmap",
     live: true,
   },

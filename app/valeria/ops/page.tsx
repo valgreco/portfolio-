@@ -3,7 +3,7 @@ import { EVALS } from "@/evals/valeria-evals";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "ValerIA — Ops",
+  title: "ValerIA, Ops",
   description: "How Valeria operates her AI agent in production: real questions, content gaps, and the eval loop.",
   robots: { index: false, follow: false },
 };
@@ -26,7 +26,7 @@ function Stat({ value, label, sub }: { value: string; label: string; sub?: strin
 const LOOP = [
   { k: "Deploy", v: "ValerIA answers, grounded in my real writing." },
   { k: "Measure", v: "Every question is logged with whether it was grounded." },
-  { k: "Diagnose", v: "Ungrounded questions = content gaps — what I haven't written yet." },
+  { k: "Diagnose", v: "Ungrounded questions = content gaps, what I haven't written yet." },
   { k: "Improve", v: "Gaps become new essays and new eval cases, so she gets sharper." },
 ];
 
@@ -85,7 +85,7 @@ export default async function OpsPage() {
           </div>
         ) : stats.recent.length === 0 ? (
           <div className="rounded-2xl border border-white/10 bg-[#161616] p-6 text-sm text-neutral-300 leading-7">
-            Connected and listening — waiting for the first questions. Go{" "}
+            Connected and listening, waiting for the first questions. Go{" "}
             <a href="/valeria" className="text-blue-300/90 hover:text-blue-200 underline underline-offset-2">ask ValerIA something</a>,
             then refresh.
           </div>
@@ -97,7 +97,7 @@ export default async function OpsPage() {
                 Content gaps → write next
               </p>
               {gapQuestions.length === 0 ? (
-                <p className="text-sm text-neutral-500 leading-7">No gaps in the recent window — her writing is covering what people ask.</p>
+                <p className="text-sm text-neutral-500 leading-7">No gaps in the recent window, her writing is covering what people ask.</p>
               ) : (
                 <div className="flex flex-col gap-2">
                   {gapQuestions.map((g, i) => (

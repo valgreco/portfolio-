@@ -3,7 +3,7 @@ import RoadmapDemo from "@/components/RoadmapDemo";
 export const metadata = {
   title: "Roadmap tool, Valeria Greco",
   description:
-    "An interactive timeline roadmap I built and run at STAMP — recreated here with placeholder data. Owners, sprints, themes, and a two-way Jira sync.",
+    "An interactive timeline roadmap I built and run at STAMP, recreated here with placeholder data. Owners, sprints, themes, and a two-way Jira sync.",
 };
 
 export default function RoadmapPage() {
@@ -20,7 +20,7 @@ export default function RoadmapPage() {
         <p className="max-w-2xl text-sm md:text-base text-neutral-300 leading-7 mt-6 mb-12">
           Our roadmap used to live in a spreadsheet nobody trusted. So I built a timeline tool the whole
           team plans on: initiatives as phases with owners, sprints and target dates, grouped by theme or
-          by owner, with dependencies and a live two-way sync to Jira — move a card here, it updates there.
+          by owner, with dependencies and a live two-way sync to Jira: move a card here, it updates there.
           Below is a working recreation with <span className="text-neutral-200">placeholder data</span> (no
           real initiatives or people). Hover a bar, switch the view, filter by status.
         </p>
