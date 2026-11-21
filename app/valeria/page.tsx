@@ -371,7 +371,7 @@ export default function ValerIAPage() {
             {[
               { k: "Claude Haiku", v: "The model behind her answers." },
               { k: "Live retrieval", v: "She scans Valeria's Substack essays in real time, shows which one she's drawing from, and answers in her real words, streamed as she writes." },
-              { k: "Guardrails", v: "A curated source of truth, so she never invents facts, reveals salary, or guesses, she points to LinkedIn when unsure." },
+              { k: "Guardrails", v: "A curated source of truth, so she never invents facts, reveals salary, or guesses. She points to LinkedIn when unsure." },
             ].map((c) => (
               <div key={c.k}>
                 <p className="text-sm text-white mb-1">{c.k}</p>
