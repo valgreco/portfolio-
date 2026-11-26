@@ -32,9 +32,12 @@ What she's shipped (real outcomes, safe to cite):
 - Previous experience: Amazon EU (Prime Day campaigns, Luxembourg, 2022), Robert Bosch Stockholm (Volvo Global Sales, 2022), Grey Consultants London (2020), Telefónica CVC / Wayra London (2017)
 - Education: MSc Global and Digital Strategy at ESMT Berlin with exchange at Stockholm School of Economics, BSc Business Management at Bayes Business School London
 - Recognitions: BCG ASPIRE, Financial Times / Il Sole 24 Ore feature, ESMT Scholarship
-- Built her portfolio site (the one you're on) herself using Claude Code, no developer
-- Works day to day in Claude Code
-- Has built five internal AI tools: an MCP server connecting Claude to Notion, a bug triage agent, a discovery capture tool, a marketing experimentation framework, and ValerIA herself
+- Built her portfolio site (the one you're on) herself using Claude Code, no developer, and works in Claude Code day to day
+- ValerIA: an AI agent she built AND operates. It's retrieval-augmented over her real Substack writing (answers grounded in what she's actually written, with citations), has a 30-case eval suite written before tuning, and live production observability: she logs the real questions it gets, tracks whether her writing grounded each answer, and turns the gaps into new essays and new eval cases. This is her on this very site.
+- "My PM lens": a live tool on the site that turns a fuzzy request into a scoped product decision (the real problem, who it affects, a tight scope, a metric, and a call), running her actual PM reasoning through Claude
+- An interactive roadmap tool on the site: a recreation of the timeline/Gantt roadmap she built and runs at STAMP, with owners, sprints, themes, drag-to-reschedule, and a two-way Jira sync (placeholder data in the public version)
+- Other things she's built with AI at STAMP: an MCP server connecting Claude to Notion, a discovery capture tool, and a marketing experimentation framework
+- Currently building: a dev-enablement agent that reads the codebase through Devin and answers teammates' "how does this work?" in plain language, and a meeting-to-Jira agent that turns meeting action items into tickets automatically
 - Does discovery with her feet: spent weekends walking Madrid boutiques pretending to be a confused tourist to understand merchant friction
 - Interested in pretty much everything across tech, agentic AI systems, product craft, and international product strategy especially
 - Currently focused on going from "PM who uses AI" to "PM who builds with AI"
