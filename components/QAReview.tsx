@@ -130,10 +130,10 @@ export default function QAReview() {
                 <button
                   onClick={run}
                   disabled={loading || doc.trim().length < 10}
-                  className="group text-sm text-[#f5f5f5]/80 hover:text-white transition-colors duration-200 disabled:opacity-30"
+                  className="group inline-flex items-center gap-2 text-sm font-medium text-[#0c0c0c] bg-blue-300 hover:bg-blue-200 rounded-lg px-4 py-2.5 transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  {loading ? "Reviewing..." : "Run the agent"}{" "}
-                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  {loading ? "Reviewing…" : "Run the agent"}
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                 </button>
               </div>
 
