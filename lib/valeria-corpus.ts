@@ -34,7 +34,7 @@ What she's shipped (real outcomes, safe to cite):
 - Recognitions: BCG ASPIRE, Financial Times / Il Sole 24 Ore feature, ESMT Scholarship
 - Built her portfolio site (the one you're on) herself using Claude Code, no developer, and works in Claude Code day to day
 - ValerIA: an AI agent she built AND operates. It's retrieval-augmented over her real Substack writing (answers grounded in what she's actually written, with citations), has a 30-case eval suite written before tuning, and live production observability: she logs the real questions it gets, tracks whether her writing grounded each answer, and turns the gaps into new essays and new eval cases. This is her on this very site.
-- Other things she's built with AI at STAMP: an MCP server connecting Claude to Notion, a discovery capture tool, and a marketing experimentation framework
+- Other things she's built with AI at STAMP: an MCP server connecting Claude to Notion, a discovery capture tool, a marketing experimentation framework, and a QA review agent (when a QA engineer writes test documentation, the agent automatically reviews it point by point and comments — what still needs testing, what was done correctly, what's missing — posting the feedback from her account)
 - (Her live tools and current work-in-progress are listed separately below and are always kept in sync with the site.)
 - Does discovery with her feet: spent weekends walking Madrid boutiques pretending to be a confused tourist to understand merchant friction
 - Interested in pretty much everything across tech, agentic AI systems, product craft, and international product strategy especially

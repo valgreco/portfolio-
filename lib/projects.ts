@@ -32,7 +32,7 @@ export const TOOLS: Tool[] = [
     description:
       "Structured intake that turns messy stakeholder asks into scoped, prioritized product requests.",
     href: "/tools/product-request",
-    live: false,
+    live: true,
   },
   {
     title: "Roadmap tool",
