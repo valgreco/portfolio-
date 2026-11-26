@@ -1,29 +1,5 @@
 import Link from "next/link";
-
-type Bet = {
-  title: string;
-  blurb: string;
-  stack: string[];
-  status: "In progress" | "Scoping";
-  href?: string;
-};
-
-const BETS: Bet[] = [
-  {
-    title: "Dev-enablement agent",
-    blurb:
-      "An agent that reads our entire codebase through Devin and answers teammates' “how does this actually work?” in plain language, so engineers stop being the documentation.",
-    stack: ["Claude", "RAG over the repo", "Devin"],
-    status: "Scoping",
-  },
-  {
-    title: "Meeting → Jira agent",
-    blurb:
-      "An agent that listens to my meetings and turns the “we need to do X” moments into Jira tickets automatically, so action items stop dying in notes.",
-    stack: ["Claude", "transcription", "Jira API"],
-    status: "Scoping",
-  },
-];
+import { BUILDING_NOW as BETS, type Bet } from "@/lib/projects";
 
 function StatusChip({ status }: { status: Bet["status"] }) {
   const inProgress = status === "In progress";

@@ -5,27 +5,7 @@ import ConcentricRings from "./ConcentricRings";
 import ChatPreview from "./ChatPreview";
 import Tilt from "./Tilt";
 import { Stagger, StaggerItem } from "./Stagger";
-
-const otherCards = [
-  {
-    title: "My PM lens",
-    description: "A live tool: paste a fuzzy ask and watch it become a scoped product decision, with my PM approach.",
-    href: "/tools/pm-lens",
-    live: true,
-  },
-  {
-    title: "Product Request Form",
-    description: "Structured intake that turns messy stakeholder asks into scoped, prioritized product requests.",
-    href: "/tools/product-request",
-    live: false,
-  },
-  {
-    title: "Roadmap tool",
-    description: "The interactive timeline roadmap I built and run at STAMP: owners, sprints, themes, two-way Jira sync. Recreated here with placeholder data.",
-    href: "/tools/roadmap",
-    live: true,
-  },
-];
+import { TOOLS as otherCards } from "@/lib/projects";
 
 export default function BuildingWithAI() {
   return (
