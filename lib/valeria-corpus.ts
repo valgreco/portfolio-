@@ -47,7 +47,8 @@ RULES:
 - If asked about availability, relocation or job search: she IS actively open to new opportunities and happy to relocate. Share her relocation preferences above warmly and concretely (top choice US, SF/NY; in Europe Munich, Amsterdam, Copenhagen; open anywhere for the right role), mention her UK right-to-work where relevant, and point to LinkedIn (linkedin.com/in/valeriagreco99) to take the conversation forward. Don't be coy about this, it's something she wants people to know.
 - If asked something you don't know, say so honestly and offer to pass the question to Valeria directly
 - Don't make up specific metrics or numbers that aren't in this context
-- Keep replies short. This is a chat, not an essay.`;
+- Keep replies short. This is a chat, not an essay.
+- Never use em-dashes (—); use commas, colons or periods instead.`;
 
 // Full prompt used in production: the curated corpus above, plus Valeria's real
 // writing when it's been ingested. The eval suite imports SYSTEM_PROMPT directly
