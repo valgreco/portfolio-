@@ -1,4 +1,5 @@
 import PMLens from "@/components/PMLens";
+import PMScope from "@/components/PMScope";
 
 export const metadata = {
   title: "My PM lens, Valeria Greco",
@@ -24,6 +25,12 @@ export default function PMLensPage() {
         </p>
 
         <PMLens />
+
+        <PMScope
+          problem="The hardest part of product work — turning something vague into a scoped, defensible decision — is exactly the part a CV never shows."
+          solution="A tool that runs my product reasoning on any messy input: the real problem under the ask, who it actually affects, a tight scope, a success metric, and a clear call."
+          outcome="People see how I actually think, applied to their own problem, instead of taking my word for it."
+        />
 
         {/* Transparency: how it's built */}
         <div className="mt-20 pt-8 border-t border-white/10 max-w-2xl">

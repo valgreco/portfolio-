@@ -1,4 +1,5 @@
 import RoadmapDemo from "@/components/RoadmapDemo";
+import PMScope from "@/components/PMScope";
 
 export const metadata = {
   title: "Roadmap tool, Valeria Greco",
@@ -26,6 +27,12 @@ export default function RoadmapPage() {
         </p>
 
         <RoadmapDemo />
+
+        <PMScope
+          problem="Our roadmap lived in a spreadsheet nobody trusted, so planning and delivery drifted: the team wasn't sure what was committed, for when, or who owned it."
+          solution="A timeline tool the whole team plans on — initiatives as phases with owners, sprints, themes and dependencies — with a live two-way Jira sync, so moving a card here updates delivery there and back."
+          outcome="One source of truth for the roadmap, and the end of the recurring meeting where we used to reconcile the plan and Jira by hand."
+        />
 
         {/* How it's built */}
         <div className="mt-16 pt-8 border-t border-white/10 max-w-2xl">

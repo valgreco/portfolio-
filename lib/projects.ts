@@ -41,6 +41,13 @@ export const TOOLS: Tool[] = [
     href: "/tools/roadmap",
     live: true,
   },
+  {
+    title: "QA review agent",
+    description:
+      "Reviews a QA engineer's test documentation point by point — what's solid, what's a gap, what else to test — and posts the feedback automatically. Live review engine on the site.",
+    href: "/tools/qa-review",
+    live: true,
+  },
 ];
 
 // Work-in-progress bets (rendered in "Building now / On the bench").
