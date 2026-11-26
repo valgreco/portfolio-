@@ -94,7 +94,7 @@ export default function QAReview() {
     setResult(null);
     setStep(0);
     track("qa_review_run");
-    const stepper = setInterval(() => setStep((s) => Math.min(s + 1, THINKING.length - 1)), 700);
+    const stepper = setInterval(() => setStep((s) => Math.min(s + 1, THINKING.length - 1)), 450);
     try {
       const res = await fetch("/api/qa-review", {
         method: "POST",
@@ -157,7 +157,7 @@ export default function QAReview() {
                       <motion.div
                         initial={result ? { opacity: 0 } : false}
                         animate={result ? { opacity: 1 } : {}}
-                        transition={{ duration: 0.2, delay: 0.2 + i * 0.6 }}
+                        transition={{ duration: 0.18, delay: 0.1 + i * 0.32 }}
                         className="flex items-start gap-2.5 text-[15px] text-neutral-200 leading-7"
                       >
                         <Checkbox />
@@ -167,7 +167,7 @@ export default function QAReview() {
                         <motion.div
                           initial={{ opacity: 0, y: 8, scale: 0.98 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1], delay: 0.45 + i * 0.6 }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1], delay: 0.24 + i * 0.32 }}
                           className="pl-7"
                         >
                           <Comment verdict={point.verdict}>{point.comment}</Comment>
@@ -182,7 +182,7 @@ export default function QAReview() {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1], delay: 0.45 + result.points.length * 0.6 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1], delay: 0.24 + result.points.length * 0.32 }}
                   className="mt-6 pt-5 border-t border-white/5 pl-7"
                 >
                   <Comment>
