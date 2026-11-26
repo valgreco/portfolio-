@@ -16,6 +16,8 @@
 
 html {
   background: var(--background);
+  /* Nudge the whole type scale up a touch for easier reading. */
+  font-size: 17px;
 }
 
 body {
