@@ -19,10 +19,11 @@ export default function QAReviewPage() {
           My QA review agent.
         </h1>
         <p className="max-w-2xl text-sm md:text-base text-neutral-300 leading-7 mt-6 mb-12">
-          At STAMP, when a QA engineer documents what they tested, this agent reviews it the way I would and
-          comments back automatically. Below is the review engine, live: paste a QA engineer&apos;s test notes
-          (there&apos;s a sample loaded) and watch it flag what&apos;s solid, what&apos;s a gap, and what else to
-          test. Same reasoning I&apos;d apply by hand, built with Claude.
+          At STAMP, when a QA engineer documents their tests in Notion, this agent reviews the page the way I
+          would and posts its comments back in Notion, from my account. Below is that review engine, live on a
+          mock Notion page: hit <span className="text-neutral-200">Run the agent</span> and watch the comments
+          appear point by point, flagging what&apos;s solid, what&apos;s a gap, and what else to test. Same
+          reasoning I&apos;d apply by hand, built with Claude.
         </p>
 
         <QAReview />

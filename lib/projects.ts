@@ -44,7 +44,7 @@ export const TOOLS: Tool[] = [
   {
     title: "QA review agent",
     description:
-      "Reviews a QA engineer's test documentation point by point — what's solid, what's a gap, what else to test — and posts the feedback automatically. Live review engine on the site.",
+      "When a QA engineer documents their tests in Notion, this agent reviews the page point by point (solid, gap, suggestion) and posts the comments back in Notion, from my account. Live review engine on the site.",
     href: "/tools/qa-review",
     live: true,
   },

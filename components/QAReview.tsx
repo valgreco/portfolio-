@@ -157,19 +157,35 @@ export default function QAReview() {
               <div className="flex flex-col gap-5">
                 {result.points.map((p, i) => (
                   <div key={i}>
-                    <div className="flex gap-2 text-sm text-neutral-200 leading-6">
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.2, delay: 0.2 + i * 0.6 }}
+                      className="flex gap-2 text-sm text-neutral-200 leading-6"
+                    >
                       <span className="text-neutral-600" style={{ fontFamily: "var(--font-geist-mono)" }}>{i + 1}.</span>
                       <span>{p.point}</span>
-                    </div>
-                    <div className="pl-5">
+                    </motion.div>
+                    {/* the comment "posts" a beat after the line, one test at a time */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1], delay: 0.45 + i * 0.6 }}
+                      className="pl-5"
+                    >
                       <Comment verdict={p.verdict}>{p.comment}</Comment>
-                    </div>
+                    </motion.div>
                   </div>
                 ))}
               </div>
 
               {result.alsoTest?.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-white/5">
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1], delay: 0.45 + result.points.length * 0.6 }}
+                  className="mt-6 pt-5 border-t border-white/5"
+                >
                   <Comment>
                     <p className="text-neutral-300 mb-1.5">A few important cases not covered yet:</p>
                     <ul className="flex flex-col gap-1.5">
@@ -178,7 +194,7 @@ export default function QAReview() {
                       ))}
                     </ul>
                   </Comment>
-                </div>
+                </motion.div>
               )}
 
               <button onClick={() => setResult(null)} className="mt-6 text-xs text-neutral-500 hover:text-white transition-colors duration-200">
