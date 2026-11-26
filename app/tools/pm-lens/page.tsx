@@ -27,7 +27,7 @@ export default function PMLensPage() {
         <PMLens />
 
         <PMScope
-          problem="The hardest part of product work — turning something vague into a scoped, defensible decision — is exactly the part a CV never shows."
+          problem="The hardest part of product work, turning something vague into a scoped, defensible decision, is exactly the part a CV never shows."
           solution="A tool that runs my product reasoning on any messy input: the real problem under the ask, who it actually affects, a tight scope, a success metric, and a clear call."
           outcome="People see how I actually think, applied to their own problem, instead of taking my word for it."
         />

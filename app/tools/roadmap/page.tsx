@@ -29,8 +29,9 @@ export default function RoadmapPage() {
         <RoadmapDemo />
 
         <PMScope
+          stat={{ value: "44%", label: "less time than reconciling it by hand (Google Sheet, then updating Jira)" }}
           problem="Our roadmap lived in a spreadsheet nobody trusted, so planning and delivery drifted: the team wasn't sure what was committed, for when, or who owned it."
-          solution="A timeline tool the whole team plans on — initiatives as phases with owners, sprints, themes and dependencies — with a live two-way Jira sync, so moving a card here updates delivery there and back."
+          solution="A timeline tool the whole team plans on, initiatives as phases with owners, sprints, themes and dependencies, with a live two-way Jira sync, so moving a card here updates delivery there and back."
           outcome="One source of truth for the roadmap, and the end of the recurring meeting where we used to reconcile the plan and Jira by hand."
         />
 

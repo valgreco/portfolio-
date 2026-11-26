@@ -4,7 +4,7 @@ import PMScope from "@/components/PMScope";
 export const metadata = {
   title: "QA review agent, Valeria Greco",
   description:
-    "An agent I built that reviews QA test documentation point by point — what's solid, what's a gap, what to also test — and posts the feedback automatically.",
+    "An agent I built that reviews QA test documentation point by point, what's solid, what's a gap, what to also test, and posts the feedback automatically.",
 };
 
 export default function QAReviewPage() {
@@ -28,9 +28,10 @@ export default function QAReviewPage() {
         <QAReview />
 
         <PMScope
-          problem="Reviewing QA documentation well takes a senior eye and real time — gaps slip through, and I was the bottleneck on every feature before it could ship."
-          solution="An agent that reads the QA engineer's test notes and reviews them point by point the way I would: what's solid, what's a shallow gap, what to strengthen, and the important scenarios they never covered — then posts the feedback from my account, automatically."
-          outcome="Faster, sharper QA sign-off with fewer gaps reaching production, and hours back in my week — without me being the bottleneck."
+          stat={{ value: "81%", label: "less of my time spent reviewing QA tests" }}
+          problem="Reviewing QA documentation well takes a senior eye and real time, gaps slip through, and I was the bottleneck on every feature before it could ship."
+          solution="An agent that reads the QA engineer's test notes and reviews them point by point the way I would: what's solid, what's a shallow gap, what to strengthen, and the important scenarios they never covered, then posts the feedback from my account, automatically."
+          outcome="Faster, sharper QA sign-off with fewer gaps reaching production, and 81% of my review time back, without me being the bottleneck."
         />
 
         <div className="mt-16 pt-8 border-t border-white/10 max-w-2xl">

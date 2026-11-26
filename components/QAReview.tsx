@@ -19,10 +19,10 @@ Tested:
 5. The customer receives an email receipt after a successful refund.`;
 
 const THINKING = [
-  "Reading the test documentation...",
+  "Reading the QA doc...",
   "Checking each point for real user risk...",
   "Finding the gaps...",
-  "Writing the review...",
+  "Commenting...",
 ];
 
 const VERDICT: Record<Verdict, { label: string; cls: string; Icon: React.ElementType }> = {
@@ -30,6 +30,43 @@ const VERDICT: Record<Verdict, { label: string; cls: string; Icon: React.Element
   gap: { label: "Gap", cls: "text-amber-200 bg-amber-500/15 border-amber-400/30", Icon: AlertTriangle },
   suggestion: { label: "Suggestion", cls: "text-blue-200 bg-blue-500/15 border-blue-400/30", Icon: Lightbulb },
 };
+
+function docTitle(doc: string) {
+  const m = doc.match(/feature:\s*(.+)/i);
+  return m ? `QA · ${m[1].trim()}` : "QA · test documentation";
+}
+
+function Avatar() {
+  return (
+    <div className="w-5 h-5 rounded-full overflow-hidden shrink-0 border border-white/10" style={{ filter: "grayscale(100%)" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/valeria.jpg" alt="" className="w-full h-full object-cover" style={{ objectPosition: "center 10%" }} />
+    </div>
+  );
+}
+
+function Comment({ verdict, children }: { verdict?: Verdict; children: React.ReactNode }) {
+  const v = verdict ? VERDICT[verdict] : null;
+  return (
+    <div className="mt-2 flex gap-2.5 rounded-lg bg-[#202020] border border-white/5 px-3 py-2.5">
+      <Avatar />
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 mb-1 flex-wrap">
+          <span className="text-[11px] text-neutral-200">Valeria</span>
+          <span className="text-[9px] uppercase tracking-wide text-neutral-500 border border-white/10 rounded-full px-1.5 py-0.5" style={{ fontFamily: "var(--font-geist-mono)" }}>
+            AI agent
+          </span>
+          {v && (
+            <span className={`inline-flex items-center gap-1 text-[9px] uppercase tracking-wide border rounded-full px-1.5 py-0.5 ${v.cls}`} style={{ fontFamily: "var(--font-geist-mono)" }}>
+              <v.Icon size={9} strokeWidth={2.2} aria-hidden="true" /> {v.label}
+            </span>
+          )}
+        </div>
+        <div className="text-sm text-neutral-400 leading-6">{children}</div>
+      </div>
+    </div>
+  );
+}
 
 export default function QAReview() {
   const [doc, setDoc] = useState(SAMPLE);
@@ -66,106 +103,91 @@ export default function QAReview() {
 
   return (
     <div className="w-full max-w-2xl">
-      <form
-        onSubmit={(e) => { e.preventDefault(); run(); }}
-        className="rounded-3xl bg-[#1c1c1c] border border-white/5 p-6"
-      >
-        <p className="text-xs text-neutral-400 mb-3" style={{ fontFamily: "var(--font-geist-mono)" }}>
-          A QA engineer&apos;s test notes (edit them, or try your own):
-        </p>
-        <textarea
-          className="w-full bg-transparent text-sm text-[#f5f5f5] placeholder-neutral-600 outline-none resize-none leading-7"
-          style={{ fontFamily: "var(--font-geist-mono)" }}
-          rows={9}
-          value={doc}
-          onChange={(e) => setDoc(e.target.value)}
-        />
-        <div className="flex items-center justify-between mt-4">
-          <span className="text-xs text-neutral-500">Runs on Claude, with Valeria&apos;s QA review approach</span>
-          <button
-            type="submit"
-            disabled={loading || doc.trim().length < 10}
-            className="group text-sm text-[#f5f5f5]/80 hover:text-white transition-colors duration-200 disabled:opacity-30"
-          >
-            {loading ? "Reviewing..." : "Run the review"}{" "}
-            <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
-          </button>
+      {/* Notion-style page */}
+      <div className="rounded-2xl border border-white/10 bg-[#191919] overflow-hidden">
+        {/* page top bar */}
+        <div className="px-4 py-2.5 border-b border-white/5 flex items-center gap-2 text-xs text-neutral-500" style={{ fontFamily: "var(--font-geist-mono)" }}>
+          <span aria-hidden="true">📄</span>
+          <span className="text-neutral-400">{docTitle(doc)}</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 text-[10px] text-neutral-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80" /> Notion
+          </span>
         </div>
-      </form>
 
-      {loading && (
-        <div className="mt-6 flex flex-col gap-2" style={{ fontFamily: "var(--font-geist-mono)" }}>
-          {THINKING.slice(0, step + 1).map((s, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.25 }}
-              className="text-xs text-neutral-500 flex items-center gap-2"
-            >
-              <span className={i === step ? "text-blue-300" : "text-neutral-700"}>{i === step ? "›" : "✓"}</span>
-              {s}
-            </motion.div>
-          ))}
-        </div>
-      )}
+        <div className="p-5">
+          {!result ? (
+            <>
+              <textarea
+                className="w-full bg-transparent text-sm text-[#f5f5f5] placeholder-neutral-600 outline-none resize-none leading-7"
+                style={{ fontFamily: "var(--font-geist-mono)" }}
+                rows={9}
+                value={doc}
+                onChange={(e) => setDoc(e.target.value)}
+                aria-label="QA test documentation"
+              />
+              <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/5">
+                <span className="text-xs text-neutral-500">The agent comments from Valeria&apos;s account</span>
+                <button
+                  onClick={run}
+                  disabled={loading || doc.trim().length < 10}
+                  className="group text-sm text-[#f5f5f5]/80 hover:text-white transition-colors duration-200 disabled:opacity-30"
+                >
+                  {loading ? "Reviewing..." : "Run the agent"}{" "}
+                  <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
+                </button>
+              </div>
 
-      {error && (
-        <p className="mt-6 text-sm text-neutral-400" style={{ fontFamily: "var(--font-geist-mono)" }}>&gt; {error}</p>
-      )}
+              {loading && (
+                <div className="mt-5 flex flex-col gap-2" style={{ fontFamily: "var(--font-geist-mono)" }}>
+                  {THINKING.slice(0, step + 1).map((s, i) => (
+                    <motion.div key={i} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }} className="text-xs text-neutral-500 flex items-center gap-2">
+                      <span className={i === step ? "text-blue-300" : "text-neutral-700"}>{i === step ? "›" : "✓"}</span>
+                      {s}
+                    </motion.div>
+                  ))}
+                </div>
+              )}
 
-      {result && (
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 flex flex-col gap-6"
-        >
-          <p className="text-sm text-neutral-200 leading-7 border-l-2 border-white/15 pl-4">{result.summary}</p>
+              {error && <p className="mt-5 text-sm text-neutral-400" style={{ fontFamily: "var(--font-geist-mono)" }}>&gt; {error}</p>}
+            </>
+          ) : (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+              <p className="text-sm text-neutral-300 leading-7 mb-5 pb-5 border-b border-white/5">{result.summary}</p>
 
-          <div className="flex flex-col gap-3">
-            {result.points.map((p, i) => {
-              const v = VERDICT[p.verdict] ?? VERDICT.suggestion;
-              return (
-                <div key={i} className="rounded-2xl bg-[#1a1a1a] border border-white/5 p-4">
-                  <div className="flex items-start gap-3">
-                    <span className={`inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wide border rounded-full px-2 py-1 shrink-0 ${v.cls}`} style={{ fontFamily: "var(--font-geist-mono)" }}>
-                      <v.Icon size={11} strokeWidth={2} aria-hidden="true" /> {v.label}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm text-neutral-200 leading-6">{p.point}</p>
-                      <p className="text-sm text-neutral-400 leading-6 mt-1">{p.comment}</p>
+              <div className="flex flex-col gap-5">
+                {result.points.map((p, i) => (
+                  <div key={i}>
+                    <div className="flex gap-2 text-sm text-neutral-200 leading-6">
+                      <span className="text-neutral-600" style={{ fontFamily: "var(--font-geist-mono)" }}>{i + 1}.</span>
+                      <span>{p.point}</span>
+                    </div>
+                    <div className="pl-5">
+                      <Comment verdict={p.verdict}>{p.comment}</Comment>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {result.alsoTest?.length > 0 && (
-            <div>
-              <p className="text-xs tracking-widest text-neutral-400 uppercase mb-3" style={{ fontFamily: "var(--font-geist-mono)" }}>
-                Also worth testing
-              </p>
-              <ul className="flex flex-col gap-2">
-                {result.alsoTest.map((t, i) => (
-                  <li key={i} className="flex gap-2 text-sm text-neutral-300 leading-6">
-                    <span className="text-amber-300/70 mt-px">+</span>
-                    <span>{t}</span>
-                  </li>
                 ))}
-              </ul>
-            </div>
-          )}
+              </div>
 
-          <button
-            onClick={() => { setResult(null); }}
-            className="self-start text-xs text-neutral-500 hover:text-white transition-colors duration-200"
-          >
-            ← Review another
-          </button>
-        </motion.div>
-      )}
+              {result.alsoTest?.length > 0 && (
+                <div className="mt-6 pt-5 border-t border-white/5">
+                  <Comment>
+                    <p className="text-neutral-300 mb-1.5">A few important cases not covered yet:</p>
+                    <ul className="flex flex-col gap-1.5">
+                      {result.alsoTest.map((t, i) => (
+                        <li key={i} className="flex gap-2"><span className="text-amber-300/70 mt-px">+</span><span>{t}</span></li>
+                      ))}
+                    </ul>
+                  </Comment>
+                </div>
+              )}
+
+              <button onClick={() => setResult(null)} className="mt-6 text-xs text-neutral-500 hover:text-white transition-colors duration-200">
+                ← Edit the doc
+              </button>
+            </motion.div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
