@@ -64,7 +64,7 @@ function LetterToPlane({ active, launched }: { active: boolean; launched: boolea
 
 export default function BookACall() {
   const reduced = useReducedMotion();
-  const [form, setForm] = useState({ name: "", company: "", reason: "" });
+  const [form, setForm] = useState({ name: "", company: "", email: "", reason: "" });
   const [everFocused, setEverFocused] = useState(false);
   const [launched, setLaunched] = useState(false);
   const [sent, setSent] = useState(false);
@@ -81,18 +81,15 @@ export default function BookACall() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Call request from ${form.name}, ${form.company}`);
-    const body = encodeURIComponent(
-      `Hi Valeria,\n\nI'd love to schedule a call with you.\n\nName: ${form.name}\nCompany: ${form.company}\nReason: ${form.reason}\n\nLooking forward to connecting!`
-    );
     track("book_a_call", { company: form.company });
     setLaunched(true);
-    // let the plane take off, then open the mail client
-    setTimeout(() => {
-      const to = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-      setSent(true);
-    }, 700);
+    // Sent server-side via Resend, so Valeria's email is never in the page.
+    fetch("/api/book-call", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    }).catch(() => {});
+    setTimeout(() => setSent(true), 850);
   }
 
   const inputClass = "w-full bg-transparent border-b border-neutral-800 py-3 text-sm text-[#f5f5f5] placeholder-neutral-600 outline-none focus:border-white transition-colors duration-200";
@@ -152,7 +149,7 @@ export default function BookACall() {
             className="text-sm text-neutral-300"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
-            &gt; Email client opened. Hit send when you&apos;re ready. Valeria is looking forward to it!
+            &gt; Request sent. Valeria will get back to you soon, she&apos;s looking forward to it!
           </motion.p>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
@@ -174,6 +171,16 @@ export default function BookACall() {
               onFocus={() => setEverFocused(true)}
               required
             />
+            <input
+              className={inputClass}
+              style={{ fontFamily: "var(--font-geist-sans)" }}
+              type="email"
+              placeholder="Your email (so she can reply)"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              onFocus={() => setEverFocused(true)}
+              required
+            />
             <textarea
               className={`${inputClass} resize-none`}
               style={{ fontFamily: "var(--font-geist-sans)" }}
@@ -188,7 +195,7 @@ export default function BookACall() {
               type="submit"
               className="group self-start text-sm text-[#f5f5f5]/70 hover:text-white transition-colors duration-200 mt-2"
             >
-              Open email{" "}
+              Send request{" "}
               <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
             </button>
           </form>
